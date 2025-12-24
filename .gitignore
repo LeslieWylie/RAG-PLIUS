@@ -1,0 +1,74 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# Virtual Environment
+.venv/
+venv/
+ENV/
+env/
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# Environment variables
+.env
+.env.local
+
+# Logs
+*.log
+logs/
+RAG_PROJECT/logs/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Milvus data (if local)
+milvus_data/
+etcd_data/
+minio_data/
+
+# Jupyter Notebook
+.ipynb_checkpoints
+
+# Model files (large files)
+*.bin
+*.safetensors
+*.pt
+*.pth
+
+# Temporary files
+*.tmp
+*.temp
+.cache/
+
+# Output files
+RAG_PROJECT/datas/output/
+*.json
+
+# PDF files (if large)
+*.pdf
+
