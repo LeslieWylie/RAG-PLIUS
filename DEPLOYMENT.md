@@ -70,60 +70,22 @@ pip install -r requirements.txt
 Copy-Item env.example .env
 ```
 
-编辑 `.env` 文件，配置你的API密钥：
-
-```env
-# Moonshot API 配置（必需）
-MOONSHOT_API_KEY=你的moonshot_api_key
-
-# OpenAI API 配置（可选，用于嵌入模型）
-OPENAI_API_KEY=你的openai_api_key
-
-# DeepSeek API 配置（可选，备用 LLM）
-DEEPSEEK_API_KEY=你的deepseek_api_key
-```
-
-**注意**：项目默认使用Moonshot API，必须配置 `MOONSHOT_API_KEY`。
+把 Moonshot 的 API 密钥填入本地 `.env` 的 `MOONSHOT_API_KEY`，其他选项见 [README](README.md#环境准备)。
 
 ## 验证部署
 
-### 1. 检查Milvus连接
-
-运行测试脚本：
+在已激活虚拟环境的 PowerShell 中，从仓库根目录检查工作流依赖和 Milvus 连接，再解析示例文档。
 
 ```powershell
-python -m RAG_PROJECT.test_setup
+Push-Location RAG_PROJECT
+python -m test_setup
+python -m documents.markdown_parser
+Pop-Location
 ```
 
-### 2. 构建知识库（可选）
+如果需要导入数据，请先阅读[写入说明](README.md#写入-milvus可选)。**导入会删除并重建同名集合**，请为示例使用独立的空集合。
 
-如果还没有数据，可以导入示例文档：
-
-```powershell
-python -m RAG_PROJECT.documents.write_milvus
-```
-
-或导入单个文件：
-
-编辑 `RAG_PROJECT/documents/milvus_db.py` 中的文件路径，然后运行：
-
-```powershell
-python -m RAG_PROJECT.documents.milvus_db
-```
-
-### 3. 运行RAG工作流
-
-**第一版工作流（简化版）：**
-
-```powershell
-python -m RAG_PROJECT.graph.graph1
-```
-
-**第二版工作流（增强版）：**
-
-```powershell
-python -m RAG_PROJECT.graph2.graph_2
-```
+已有索引时，可直接在仓库根目录运行 `.\start.ps1`，或按[快速开始](QUICK_START.md#从示例开始)手动启动工作流。用[示例问题](NEXT_STEPS.md)检查答案与原文是否一致。
 
 ## 服务管理
 
@@ -238,4 +200,3 @@ CMD ["python", "-m", "RAG_PROJECT.main"]
 1. 项目README.md
 2. Milvus官方文档：https://milvus.io/docs
 3. LangChain文档：https://python.langchain.com
-

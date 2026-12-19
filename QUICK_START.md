@@ -30,32 +30,27 @@ docker-compose up -d
 docker-compose ps
 ```
 
-### 运行RAG工作流
+### 从示例开始
+
+先按 [README](README.md) 配置虚拟环境和模型。在仓库根目录启动 PowerShell。
+
 ```powershell
-# 激活虚拟环境
 .\.venv\Scripts\Activate.ps1
-
-# 第一版工作流
-python -m RAG_PROJECT.graph.graph1
-
-# 第二版工作流
-python -m RAG_PROJECT.graph2.graph_2
+cd RAG_PROJECT
+python -m documents.markdown_parser
 ```
 
-### 导入知识库数据
+上面的命令只解析示例文档。若已有知识库，可在同一目录选择一套工作流运行。
+
 ```powershell
-python -m RAG_PROJECT.documents.write_milvus
+python -m graph.graph1
+# 或
+python -m graph2.graph_2
 ```
 
-## 配置说明
+首次导入请先阅读[写入说明](README.md#写入-milvus可选)。导入脚本会删除并重建同名集合。
 
-编辑 `.env` 文件配置API密钥：
-
-```env
-MOONSHOT_API_KEY=你的密钥  # 必需
-OPENAI_API_KEY=你的密钥    # 可选
-DEEPSEEK_API_KEY=你的密钥  # 可选
-```
+配置项见 [env.example](env.example)，实际值填入本地的 `.env`。
 
 ## 常见问题
 
@@ -64,4 +59,3 @@ DEEPSEEK_API_KEY=你的密钥  # 可选
 - **API密钥错误**：检查.env文件中的密钥格式
 
 详细文档请查看 `DEPLOYMENT.md`
-

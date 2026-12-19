@@ -99,7 +99,10 @@ class MarkdownParser:
 
 
 if __name__ == '__main__':
-    file_path = r'E:\my_project\RAG_PROJECT\datas\md\tech_report_0tfhhamx.md'
+    from pathlib import Path
+
+    sample = Path(__file__).resolve().parents[1] / "datas" / "md" / "tech_report_0tfhhamx.md"
+    file_path = str(sample)
     parser = MarkdownParser()
     docs = parser.parse_markdown_to_documents(file_path)
     for item in docs:

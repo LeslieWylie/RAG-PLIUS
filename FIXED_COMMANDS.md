@@ -2,6 +2,8 @@
 
 ## 🗑️ 删除Milvus集合
 
+> 本页只适用于可以清空的测试集合。首次运行请使用[快速开始](QUICK_START.md)，已有数据请先备份。
+
 ### 方法一：使用脚本（推荐）
 
 ```powershell
@@ -14,9 +16,6 @@
 **从项目根目录运行：**
 
 ```powershell
-# 确保在项目根目录
-cd D:\RAG企业知识库项目
-
 # 删除集合
 python -c "from pymilvus import MilvusClient; from RAG_PROJECT.utils.env_utils import MILVUS_URI, COLLECTION_NAME; client = MilvusClient(uri=MILVUS_URI); collections = client.list_collections(); client.drop_collection(COLLECTION_NAME) if COLLECTION_NAME in collections else None; print('集合已删除')"
 ```
@@ -98,4 +97,3 @@ cd ..
 # 运行工作流（项目根目录）
 .\start.ps1
 ```
-

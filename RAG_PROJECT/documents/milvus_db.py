@@ -170,10 +170,18 @@ class MilvusVectorSave:
 
 
 if __name__ == '__main__':
-    # 解析文件内容
-    file_path = r'E:\my_project\RAG_PROJECT\datas\md\tech_report_0tfhhamx.md'
+    import argparse
+    from pathlib import Path
+
+    cli = argparse.ArgumentParser(description="导入单份 Markdown，删除并重建同名 Milvus 集合。")
+    cli.add_argument("markdown", help="要导入的 Markdown 文件路径")
+    file_path = cli.parse_args().markdown
+    if not Path(file_path).is_file():
+        cli.error("找不到输入文件，请检查 Markdown 路径。")
     parser = MarkdownParser()
     docs = parser.parse_markdown_to_documents(file_path)
+    if not docs:
+        cli.error("没有可写入的文档，已保留现有集合。")
 
     # 写入Milvus数据库
     mv = MilvusVectorSave()
